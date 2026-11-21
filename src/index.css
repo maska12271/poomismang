@@ -1,0 +1,562 @@
+:root {
+  --paper: #fdfcf6;
+  --grid: #cfdff0;
+  --margin: #e79a9a;
+  --ink: #1f3c88;
+  --ink-soft: #4a62a6;
+  --pencil: #3a3a3a;
+  --red: #d23a2f;
+  --green: #2e7d4f;
+  --hand: 'Caveat', cursive;
+  --print: 'Patrick Hand', 'Comic Sans MS', sans-serif;
+  /* irregular corners = hand-drawn box */
+  --sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--print);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* red margin line of a school notebook */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 auto 0 56px;
+  border-left: 2px solid var(--margin);
+  pointer-events: none;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px 32px 76px;
+}
+
+h1,
+h2 {
+  font-family: var(--hand);
+  font-weight: 700;
+  margin: 0;
+}
+h1 {
+  font-size: 56px;
+  line-height: 1.1;
+}
+h2 {
+  font-size: 36px;
+  margin-top: 20px;
+}
+
+.subtitle {
+  font-family: var(--hand);
+  font-size: 30px;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.error {
+  color: var(--red);
+}
+
+.card {
+  max-width: 640px;
+}
+
+/* ---------- start ---------- */
+.rules {
+  padding-left: 22px;
+}
+.rules li {
+  margin-bottom: 4px;
+}
+.start form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+  margin-top: 20px;
+}
+.start label {
+  font-family: var(--hand);
+  font-size: 28px;
+}
+
+/* ---------- inputs & buttons ---------- */
+.ink-input {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  padding: 6px 4px;
+  outline: none;
+  width: 100%;
+}
+.ink-input:focus {
+  border-bottom-color: var(--red);
+}
+
+.btn {
+  font-family: var(--hand);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--sketch);
+  padding: 4px 22px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn:hover:not(:disabled) {
+  transform: rotate(-1deg) scale(1.03);
+}
+.btn.primary {
+  background: #e6edfb;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- game layout ---------- */
+.game {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.side {
+  position: sticky;
+  top: 24px;
+}
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--hand);
+  font-size: 26px;
+}
+.streak {
+  display: flex;
+  gap: 6px;
+}
+.dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.dot.on {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 18px;
+  }
+  body::before {
+    left: 26px;
+  }
+  .page {
+    padding: 16px 14px 32px 40px;
+  }
+  .game {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  /* Hangman = a separate notebook sheet lying on top; questions scroll underneath.
+     The shadow is on .side because clip-path on .sheet would cut it off. */
+  .side {
+    top: 0;
+    z-index: 1;
+    margin: -16px -14px 6px -40px; /* stretch to the screen edges */
+    filter: drop-shadow(0 5px 4px rgba(30, 40, 70, 0.28));
+  }
+  .sheet {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 14px 18px 48px;
+    background-color: #fffefb;
+    background-image:
+      linear-gradient(90deg, transparent 26px, var(--margin) 26px, var(--margin) 28px, transparent 28px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:
+      auto,
+      24px 24px,
+      24px 24px;
+    background-position: 0 0, 0 9px, 0 0; /* grid offset: it's a different sheet */
+    /* torn bottom edge */
+    clip-path: polygon(
+      0 0, 100% 0, 100% calc(100% - 5px), 96% 100%, 92% calc(100% - 4px), 87% calc(100% - 1px),
+      83% calc(100% - 6px), 78% calc(100% - 2px), 73% calc(100% - 5px), 68% 100%, 63% calc(100% - 4px),
+      58% calc(100% - 1px), 53% calc(100% - 6px), 48% calc(100% - 2px), 43% calc(100% - 5px), 38% 100%,
+      33% calc(100% - 3px), 28% calc(100% - 6px), 23% calc(100% - 1px), 18% calc(100% - 4px), 13% 100%,
+      8% calc(100% - 5px), 4% calc(100% - 2px), 0 calc(100% - 6px)
+    );
+  }
+  .side .hangman {
+    width: 100px;
+  }
+  .status span {
+    white-space: nowrap;
+  }
+  .question-text {
+    font-size: 19px;
+  }
+  .option {
+    padding: 6px 10px;
+  }
+  .stats {
+    gap: 20px;
+  }
+  .stats .big {
+    font-size: 42px;
+  }
+  .status {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  h1 {
+    font-size: 44px;
+  }
+}
+
+/* ---------- hangman drawing ---------- */
+.hangman {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gallows {
+  stroke: var(--pencil);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.5s ease both;
+}
+.part {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.7s ease,
+    opacity 0.7s ease;
+}
+.part.on {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.eyes {
+  stroke: var(--red);
+  stroke-width: 2.5;
+}
+
+/* ---------- eraser (3 correct in a row) ---------- */
+.part.erasing {
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 1s ease 0.35s; /* fades while the eraser rubs */
+}
+.smudge {
+  stroke: #8d93a3;
+  stroke-width: 9;
+  opacity: 0;
+  animation: smudge 1.8s ease forwards;
+}
+.eraser {
+  animation: rub 1.6s ease-in-out forwards;
+}
+.eraser-outline {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1;
+}
+.crumb {
+  fill: #c9808b;
+  opacity: 0;
+  animation: crumb 0.7s ease-in forwards;
+}
+@keyframes rub {
+  0% {
+    opacity: 0;
+    transform: translate(16px, -16px);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  22% {
+    transform: translate(-8px, 0);
+  }
+  32% {
+    transform: translate(8px, 0);
+  }
+  42% {
+    transform: translate(-8px, 0);
+  }
+  52% {
+    transform: translate(8px, 0);
+  }
+  62% {
+    transform: translate(-8px, 0);
+  }
+  72% {
+    transform: translate(8px, 0);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -16px);
+  }
+}
+@keyframes smudge {
+  40% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes crumb {
+  0% {
+    opacity: 1;
+    transform: translate(0, 4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 34px);
+  }
+}
+/* opacity hides the round-cap dot before the line starts drawing */
+@keyframes draw {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- question ---------- */
+.question-text {
+  white-space: pre-line;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--sketch);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.option:hover:not(:disabled) {
+  background: #eef3fd;
+}
+.option:disabled {
+  cursor: default;
+}
+.option .letter {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 24px;
+}
+.option.right {
+  border-color: var(--green);
+  color: var(--green);
+  border-width: 3px;
+}
+.option.wrong {
+  border-color: var(--red);
+  color: var(--red);
+  text-decoration: line-through;
+}
+
+.typed {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* slots shrink to fit long words on one line instead of wrapping */
+.word {
+  display: flex;
+  gap: min(8px, 1vw);
+  margin: 12px 0 20px;
+}
+.slot {
+  flex: 0 1 30px;
+  min-width: 0;
+  height: 42px;
+  border-bottom: 3px solid var(--ink);
+  text-align: center;
+  font-family: var(--hand);
+  font-size: min(36px, 7vw);
+  font-weight: 700;
+  line-height: 42px;
+}
+.slot.gap {
+  border-bottom: none;
+}
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.key {
+  width: 42px;
+  height: 42px;
+  font-family: var(--hand);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--sketch);
+  cursor: pointer;
+}
+.key:disabled {
+  cursor: default;
+}
+.key.hit {
+  color: var(--green);
+  border-color: var(--green);
+}
+.key.miss {
+  color: var(--red);
+  border-color: var(--red);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ---------- feedback ---------- */
+.feedback {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--ink-soft);
+}
+.feedback p {
+  margin: 4px 0;
+}
+.verdict {
+  font-family: var(--hand);
+  font-size: 40px;
+  font-weight: 700;
+}
+.feedback.good .verdict {
+  color: var(--green);
+}
+.feedback.bad .verdict,
+.lost .verdict {
+  color: var(--red);
+}
+.erased {
+  color: var(--green);
+}
+.feedback > .btn {
+  margin-top: 12px;
+}
+.lost {
+  margin-top: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+/* ---------- results ---------- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 16px 0;
+}
+.stats div {
+  display: flex;
+  flex-direction: column;
+}
+.stats .big {
+  font-family: var(--hand);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--red);
+}
+.board {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 24px;
+}
+.board th,
+.board td {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--grid);
+}
+.board th {
+  font-family: var(--hand);
+  font-size: 24px;
+}
+.board tr.me td {
+  background: #fff3b0; /* highlighter */
+}
+.board tr.gap-row td {
+  text-align: center;
+  color: var(--ink-soft);
+  border-bottom: none;
+}
+.good-note {
+  color: var(--green);
+}

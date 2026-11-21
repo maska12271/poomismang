@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+// Anyone can read the leaderboard and add a valid result. A result can only be replaced by a
+// better one with the same name (a player improving their score). Nobody can delete results.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /results/{id} {
+      allow read: if true;
+      allow create: if isValidResult(request.resource.data);
+      allow update: if isValidResult(request.resource.data)
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.rank > resource.data.rank;
+      allow delete: if false;
+    }
+  }
+
+  function isValidResult(d) {
+    return d.keys().hasOnly(['name', 'correct', 'answered', 'total', 'survived', 'timeSec', 'rank', 'createdAt'])
+      && d.keys().hasAll(['name', 'correct', 'answered', 'total', 'survived', 'timeSec', 'rank', 'createdAt'])
+      && d.name is string && d.name.size() >= 1 && d.name.size() <= 60
+      && d.total is int && d.total >= 1 && d.total <= 100
+      && d.answered is int && d.answered >= 1 && d.answered <= d.total
+      && d.correct is int && d.correct >= 0 && d.correct <= d.answered
+      && d.survived is bool
+      && d.timeSec is int && d.timeSec >= 0 && d.timeSec <= 999999
+      && d.rank == d.correct * 1000000 + (999999 - d.timeSec)
+      && d.createdAt == request.time;
+  }
+}
