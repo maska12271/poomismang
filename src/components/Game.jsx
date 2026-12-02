@@ -80,6 +80,11 @@ export default function Game({ onRestart, onFinish }) {
               </p>
             )}
             {feedback.erased && <p className="erased">{STREAK_TO_ERASE} õiget järjest — üks kehaosa kustutatud!</p>}
+            {q.explanation && (
+              <p className="explanation">
+                <strong>Põhjendus:</strong> {q.explanation}
+              </p>
+            )}
 
             {lost ? (
               <div className="lost">

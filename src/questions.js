@@ -8,10 +8,12 @@ export const QUIZ_TITLE = 'Riigihanked'
 //
 //   choice  – pick one option.  `answer` is the index of the correct option (0 = A, 1 = B, ...).
 //   typed   – type the answer.  `answer` is a list of accepted answers.
-//             Capital letters and extra spaces are ignored (õ, ä, ö, ü still matter).
+//             Capitals, spaces and punctuation are ignored ("Hanke pass" = "hankepass"), so only list
+//             genuinely different wordings. õ, ä, ö, ü, š, ž still matter.
 //   letters – classic hangman: guess the word letter by letter. `answer` is a single word
 //             (letters A-Z, Š, Ž, Õ, Ä, Ö, Ü — no Q, W, X, Y).
 //
+// Every question can have an optional `explanation`, shown to the player after answering.
 // `text` may contain empty lines (\n\n) to separate a situation description from the question.
 
 export const QUESTIONS = [
@@ -20,66 +22,86 @@ export const QUESTIONS = [
     type: 'typed',
     text: 'Kuidas nimetatakse lühidalt organit, kes lahendab riigihangete seaduse võimaliku rikkumisega seotud vaidlusi esmatasandil? Kirjuta lühend.',
     answer: ['VAKO'],
+    explanation: 'VAKO ülesanne on vaidlustusmenetluse juhtimine ja vaidlustuste lahendamine.',
   },
   {
     type: 'typed',
     text: 'Millise ministeeriumi ülesanne on teostada riiklikku järelevalvet riigihangete seaduse täitmise üle? Kirjuta ühe sõnaga.',
-    answer: ['Rahandusministeerium'],
+    answer: ['Rahandusministeerium', 'Rahandusministeeriumi'],
+    explanation:
+      'Riigihangete seaduse (RHS) ja selle alusel antud õigusaktide täitmise üle teostab riiklikku järelevalvet Rahandusministeerium.',
   },
   {
     type: 'typed',
     text: 'Mitu eurot on avaliku sektori hankija jaoks asjade ja teenuste lihthanke piirmäär? Kirjuta numbritega.',
-    answer: ['60000', '60 000'],
+    answer: ['30000', '30000 eurot'],
+    explanation: 'Avaliku sektori hankija asjade või teenuste hankelepingu lihthanke piirmäär on 30 000 eurot.',
   },
   {
     type: 'letters',
     text: 'Kuidas nimetatakse ettevõtjat, kes on esitanud riigihankes hankijale pakkumuse või esialgse pakkumuse?',
     answer: 'Pakkuja',
+    explanation:
+      'Pakkuja on isik, ettevõte või organisatsioon, kes pakub toodet või teenust või esitab pakkumuse lepingu sõlmimiseks.',
   },
   {
     type: 'typed',
     text: 'Mis tähekombinatsiooniga tähistatakse lühidalt riigihanke alusdokumente?',
     answer: ['RHAD'],
+    explanation: 'RHAD tähendab eesti riigihankeõiguses riigihanke alusdokumenti.',
   },
   {
     type: 'typed',
     text: 'Kuidas nimetatakse tehingut, mille avaliku sektori hankija sõlmib enda poolt kontrollitava juriidilise isikuga (nn tehing tütarettevõttega)? Kirjuta ühe sõnaga.',
     answer: ['Sisetehing'],
+    explanation:
+      'Sisetehing on riigihangete seaduse kohane hankeleping, mille avaliku sektori hankija sõlmib temast juriidiliselt eraldiseisva era- või avalik-õigusliku isikuga ilma avalikku riigihanget korraldamata.',
   },
   {
     type: 'typed',
     text: 'Mis on kõige levinum hankemenetluse liik Eestis, mida kasutatakse üle 80% kõikidest hangetest?',
-    answer: ['Avatud hankemenetlus'],
+    answer: ['Avatud hankemenetlus', 'Avatud menetlus'],
+    explanation: 'Avatud hankemenetlus on Eestis kõige levinum ja tavapärasem riigihanke vorm.',
   },
   {
     type: 'letters',
     text: 'Kuidas nimetatakse dokumenti, mille pakkuja esitab esialgse tõendina oma kvalifikatsiooni ja kõrvaldamise aluste puudumise kohta?',
     answer: 'Hankepass',
+    explanation:
+      'Hankepass on riigihangetes kasutatav ettevõtja enda kinnitus, mis toimib esialgse tõendina, et puuduvad kõrvaldamise alused ja ettevõtja vastab kvalifitseerimistingimustele.',
   },
   {
     type: 'typed',
     text: 'Kas riigihanke eeldatav maksumus määratakse koos käibemaksuga või ilma käibemaksuta? Kirjuta kahe sõnaga.',
-    answer: ['Ilma käibemaksuta'],
+    answer: ['Ilma käibemaksuta', 'Käibemaksuta', 'Ilma KM-ta'],
+    explanation:
+      'Riigihangete seaduse kohaselt on eeldatav maksumus käibemaksuta arvestatud kogusumma, mida hankija eeldatavalt hankelepingu täitmisel maksab, võttes arvesse muu hulgas tulevikus tekkivaid kohustusi ja lepingu uuendamist.',
   },
   {
     type: 'letters',
     text: 'Kuidas nimetatakse ettevõtjat, kes on esitanud riigihankes osalemise taotluse?',
     answer: 'Taotleja',
+    explanation:
+      'Taotleja on isik, kes esitab hankijale hankemenetluses osalemise taotluse (näiteks piiratud hankemenetluses või väljakuulutamisega läbirääkimistega hankemenetluses).',
   },
   {
     type: 'typed',
-    text: 'Mitu tööpäeva on lihthankemenetluses tehtud hankija otsuse vaidlustamise tähtaeg? Kirjuta numbritega.',
-    answer: ['3'],
+    text: 'Mitu tööpäeva jooksul tuleb esitada VAKO-le vaidlustus erireeglitega lihthankemenetluses tehtud hankija otsuse peale?',
+    answer: ['3', 'kolm', '3 tööpäeva', 'kolm tööpäeva'],
+    explanation:
+      'RHS § 189 lg 4 kohaselt tuleb erireeglitega lihthankemenetluses tehtud hankija otsuse vaidlustamiseks esitada vaidlustus VAKO-le kolme tööpäeva jooksul alates päevast, mil vaidlustaja sai teada või pidi teada saama oma õiguste rikkumisest või huvide kahjustamisest. Vaidlustust ei saa aga esitada pärast hankelepingu sõlmimist.',
   },
   {
     type: 'typed',
     text: 'Milline hankemenetluse liik on loodud selleks, et arendada välja uus innovaatiline toode või teenus ja see hiljem ilma eraldi hanketa osta?',
     answer: ['Innovatsioonipartnerlus'],
+    explanation:
+      'Innovatsioonipartnerlus on riigihankemenetluse liik, mille eesmärk on töötada välja turul veel puuduvaid innovaatilisi asju, teenuseid või ehitustöid ning neid seejärel hankida.',
   },
   {
     type: 'typed',
     text: 'Mitu päeva on aega vaidlustada hankelepingut alates hankelepingu sõlmimise teate registris avaldamisest? Kirjuta numbritega.',
-    answer: ['30'],
+    answer: ['30', '30 päeva'],
   },
 
   // ---------- II osa. Valikvastustega küsimused ----------
@@ -93,21 +115,23 @@ export const QUESTIONS = [
       'Kui hankija soovib sõlmida raamlepingut mitme pakkujaga',
     ],
     answer: 2,
+    explanation:
+      'Hankija ei või jaotada riigihanget osadeks eesmärgiga vältida seaduses sätestatud korda või nõudeid. Kui osad toimivad funktsionaalselt koos või on vajalikud sama eesmärgi saavutamiseks, tuleb nende eeldatavad maksumused summeerida.',
   },
   {
     type: 'choice',
     text: 'Milline on ehitustööde lihthanke piirmäär klassikalises sektoris (avaliku sektori hankijale)?',
     options: ['30 000 eurot', '60 000 eurot', '150 000 eurot', '300 000 eurot'],
     answer: 1,
+    explanation: 'Avaliku sektori hankija ehitustööde hankelepingu lihthanke piirmäär on 60 000 eurot.',
   },
   {
-    // Põhjendus: RHS § 85 lg 1 kohaselt peavad pakkumuste hindamise kriteeriumid olema seotud hankelepingu
-    // esemega ja tagama reaalse konkurentsi. Pakkuja üldine keskkonnapoliitika, mis ei ole seotud konkreetse
-    // hankelepingu täitmisega, puudutab pakkujat ennast, mitte esitatud pakkumust.
     type: 'choice',
     text: 'Hankija annab punkte pakkuja üldise keskkonnapoliitika eest, mis ei ole konkreetse hankelepingu esemega seotud. Kas see on sobiv hindamiskriteerium?',
     options: ['Üldjuhul ei', 'Jah, alati', 'Ainult juhul, kui pakkuja on suur ettevõte', 'Jah, kui see on odavaim pakkumus'],
     answer: 0,
+    explanation:
+      'RHS § 85 lg 1 kohaselt peavad pakkumuste hindamise kriteeriumid olema seotud hankelepingu esemega ja tagama reaalse konkurentsi. Pakkuja üldine keskkonnapoliitika, mis ei ole seotud konkreetse hankelepingu täitmisega, puudutab pakkujat ennast, mitte esitatud pakkumust.',
   },
   {
     type: 'choice',
@@ -119,6 +143,8 @@ export const QUESTIONS = [
       'Piiratud hankemenetluses puudub riigihanke alusdokumentide koostamise kohustus',
     ],
     answer: 1,
+    explanation:
+      'Piiratud hankemenetluses võib osalemise taotluse esitada iga ettevõtja, kuid pakkumuse esitamise ettepaneku saavad ainult hankija valitud taotlejad. Valik tehakse objektiivsete ja mittediskrimineerivate kriteeriumide alusel.',
   },
   {
     type: 'choice',
@@ -130,6 +156,8 @@ export const QUESTIONS = [
       'Olelusringi kulusid',
     ],
     answer: 2,
+    explanation:
+      'Pakkumuste hindamise kriteeriumid peavad olema seotud hankelepingu esemega ning hindama pakkumust, mitte üldiselt pakkuja varasemat kogemust või võimekust. Varasemate täidetud lepingute näitajad iseloomustavad üldjuhul pakkuja kogemust ja kvalifikatsiooni, mitte konkreetse pakkumuse kvaliteeti.',
   },
   {
     type: 'choice',
@@ -141,12 +169,16 @@ export const QUESTIONS = [
       'Kui riigihanke maksumus jääb alla rahvusvahelise piirmäära',
     ],
     answer: 0,
+    explanation:
+      'VAKO võib määrata vaidlustajale tähtaja vaidlustuses esinevate puuduste kõrvaldamiseks. Kui vaidlustaja puudusi tähtajaks ei kõrvalda, võib vaidlustus jääda läbi vaatamata. Teised vastusevariandid ei kirjelda küsimuses nimetatud menetluslikku puudust.',
   },
   {
     type: 'choice',
     text: 'Hankija ostab arvuteid ja kirjeldab nende tehnilisi omadusi. Millise dokumendi osas tuleb nõuded esitada?',
     options: ['Ettevõtte põhikirjas', 'Vaidlustuskomisjoni otsuses', 'Pakkuja CV-s', 'Tehnilises kirjelduses'],
     answer: 3,
+    explanation:
+      'Tehniline kirjeldus on riigihanke alusdokumendi osa, milles hankija määrab hankelepingu esemeks olevate asjade, teenuste või ehitustööde omadused ja neile esitatavad tehnilised nõuded.',
   },
   {
     type: 'choice',
@@ -158,19 +190,17 @@ export const QUESTIONS = [
       'Valimipõhise kontrolli käigus kogutud dokumente',
     ],
     answer: 2,
+    explanation:
+      'Riikliku järelevalvemenetluse käigus ei tee Rahandusministeerium riigihangete seaduse täitmise üle järelevalvet tehes otstarbekuse ega tulemuslikkuse hindamist.',
   },
   {
     type: 'choice',
     text: 'Milline on ehitustööde hankelepingute puhul periood, mille jooksul täidetud varasemate lepingute nimekirja võib hankija pakkujalt kvalifikatsiooni kontrollimiseks küsida?',
     options: ['Viimase 12 kuu jooksul', 'Viimase 36 kuu jooksul', 'Viimase 60 kuu jooksul', 'Viimase 10 aasta jooksul'],
     answer: 2,
+    explanation: 'Ehitustööde hankelepingute puhul on see periood riigihanke algamisele eelnev 60 kuud (5 aastat).',
   },
   {
-    // Põhjendus: RHS § 28 lg 1 järgi tuleb sama riigihanke eri osade eeldatavad maksumused summeerida. Selle
-    // eesmärk on tagada, et eraldi menetluste läbiviimine ei võimaldaks vältida asjakohaste menetlusreeglite
-    // kohaldumist. RHS § 28 lg 2 järgi tuleb ühe riigihankena käsitada eelkõige selliste asjade ostmist ja
-    // teenuste või ehitustööde tellimist, mis funktsionaalselt toimivad koos või on vajalikud sama eesmärgi
-    // saavutamiseks.
     type: 'choice',
     text: 'Hankija jagab sama eesmärgiga ja sarnaseid asju ostu mitmeks hankeks, et vältida piirmäära. Millise põhimõttega on probleem?',
     options: [
@@ -180,6 +210,8 @@ export const QUESTIONS = [
       'Ühegi reegliga',
     ],
     answer: 1,
+    explanation:
+      'Hankija ei tohi jagada sama eesmärgiga ja sarnaste asjade ostmist kunstlikult mitmeks hankeks selleks, et vältida riigihanke piirmäära või seaduses sätestatud hankemenetluse kohaldamist. Hanke eeldatava maksumuse määramisel tuleb arvestada sarnaste ostude kogumaksumust ning lähtuda hanke osadeks jaotamise reeglitest.',
   },
   {
     type: 'choice',

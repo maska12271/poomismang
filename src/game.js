@@ -12,8 +12,10 @@ export function shuffle(items) {
   return a
 }
 
+// Capitals, spaces and punctuation are ignored: "Hanke pass", "hankepass." and "HANKEPASS" are the same
+// answer. Letters like õ, ä, ö, ü, š, ž still matter.
 export function normalize(s) {
-  return s.trim().toLocaleLowerCase('et').replace(/\s+/g, ' ')
+  return s.toLocaleLowerCase('et').replace(/[^\p{L}\p{N}]/gu, '')
 }
 
 export function correctAnswerText(q) {
